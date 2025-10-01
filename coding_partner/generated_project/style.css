@@ -1,0 +1,100 @@
+/* Root variables */
+:root {
+    --calculator-bg: #ffffff;
+    --button-bg: #f0f0f0;
+    --button-hover-bg: #e0e0e0;
+    --operator-bg: #ff9800;
+    --operator-hover-bg: #e68900;
+    --display-bg: #333333;
+    --display-font-color: #ffffff;
+    --button-font-color: #333333;
+    --font-family: 'Arial', sans-serif;
+    --spacing: 8px;
+    --border-radius: 8px;
+    --transition-duration: 0.3s;
+}
+
+/* Body styling */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f2f2f2;
+    font-family: var(--font-family);
+}
+
+/* Calculator styling */
+.calculator {
+    display: flex;
+    flex-direction: column;
+    max-width: 320px;
+    width: 100%;
+    background-color: var(--calculator-bg);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+/* Display styling */
+.display {
+    background-color: var(--display-bg);
+    color: var(--display-font-color);
+    padding: var(--spacing);
+    font-size: 2rem;
+    text-align: right;
+    overflow-x: auto;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+/* Buttons styling */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing);
+    padding: var(--spacing);
+    box-sizing: border-box;
+}
+
+button {
+    background-color: var(--button-bg);
+    color: var(--button-font-color);
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    padding: 1.5em;
+    cursor: pointer;
+    transition: background-color var(--transition-duration);
+}
+
+button:hover,
+button:focus {
+    background-color: var(--button-hover-bg);
+}
+
+button[data-action="operator"] {
+    background-color: var(--operator-bg);
+    color: #ffffff;
+}
+
+button[data-action="operator"]:hover,
+button[data-action="operator"]:focus {
+    background-color: var(--operator-hover-bg);
+}
+
+/* Accessibility and responsiveness */
+@media (max-width: 600px) {
+    .display {
+        font-size: 1.5rem;
+    }
+
+    button {
+        font-size: 0.9rem;
+    }
+}
+
+.error {
+    color: red;
+}
